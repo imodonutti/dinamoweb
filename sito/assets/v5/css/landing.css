@@ -289,3 +289,8 @@ html.is-lp .site-header .container { grid-template-columns: 1fr auto; }
 }
 .lp-proof-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 960px) { .lp-proof-grid.is-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* tipologia del lavoro, ben visibile, collegata al pacchetto */
+.lp-tag { align-self: flex-start; margin: 0 0 .3rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(85,144,247,.14); border: 1px solid rgba(85,144,247,.55); color: #CFE0FF; font-size: .82rem; }
+.lp-tag b { color: #fff; font-weight: 600; }
+.lp-tag.is-mid { background: rgba(205,77,82,.14); border-color: rgba(205,77,82,.6); color: #F3C9CA; }
