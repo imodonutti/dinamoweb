@@ -294,3 +294,10 @@ html.is-lp .site-header .container { grid-template-columns: 1fr auto; }
 .lp-tag { align-self: flex-start; margin: 0 0 .3rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(85,144,247,.14); border: 1px solid rgba(85,144,247,.55); color: #CFE0FF; font-size: .82rem; }
 .lp-tag b { color: #fff; font-weight: 600; }
 .lp-tag.is-mid { background: rgba(205,77,82,.14); border-color: rgba(205,77,82,.6); color: #F3C9CA; }
+
+/* loghi dei partner nella riga di fiducia */
+.lp-trust { align-items: center; }
+.lp-trust .lp-logo img { display: block; width: auto; opacity: .85; }
+.lp-trust .logo-gp { height: 2.3rem; }
+.lp-trust .logo-sp { height: 1.1rem; }
+.lp-trust .logo-ci { height: 1.95rem; }

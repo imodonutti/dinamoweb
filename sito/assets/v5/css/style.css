@@ -842,3 +842,9 @@ html.header-light .btn-primary { background: linear-gradient(180deg, #DC6A6E, #B
 html.header-light .btn-primary .arrow { border-left-color: rgba(255,255,255,.35); }
 html.header-light .btn.menu-toggle { color: #1B2333; border-color: rgba(27,35,51,.25); }
 .site-header .btn-primary { transition: background .6s, border-color .6s, box-shadow .6s; }
+
+/* loghi dei partner (versioni bianche ufficiali) */
+.trust-logos img { display: block; width: auto; opacity: .9; }
+.trust-logos .logo-gp { height: clamp(2.4rem, 1.8rem + 1.4vw, 3.3rem); }
+.trust-logos .logo-sp { height: clamp(1.15rem, .9rem + .6vw, 1.6rem); }
+.trust-logos .logo-ci { height: clamp(2.1rem, 1.6rem + 1.2vw, 2.85rem); }
