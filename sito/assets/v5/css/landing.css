@@ -308,3 +308,8 @@ html.is-lp .site-header .container { grid-template-columns: 1fr auto; }
 @media (max-width: 960px) { .lp-pack-grid.is-four { grid-template-columns: minmax(0, 1fr); } }
 .lp-pack-grid.is-four .lp-price { font-size: clamp(2.3rem, 1.6rem + 1.4vw, 3.1rem); white-space: nowrap; }
 .lp-pack-grid.is-four .lp-price span { font-size: .42em; }
+
+/* immagine dell'apertura: i bordi sfumano nel fondo della pagina */
+.lp-hero-img { display: block; width: 115%; max-width: none; height: auto; margin: -6% -8% -6% -7%;
+  -webkit-mask-image: radial-gradient(70% 68% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(70% 68% at 50% 52%, #000 62%, transparent 100%); }
+@media (max-width: 960px) { .lp-hero-img { width: 112%; margin: -4% -6% -8% -6%; } }
