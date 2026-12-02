@@ -301,3 +301,10 @@ html.is-lp .site-header .container { grid-template-columns: 1fr auto; }
 .lp-trust .logo-gp { height: 2.3rem; }
 .lp-trust .logo-sp { height: 1.1rem; }
 .lp-trust .logo-ci { height: 1.95rem; }
+
+/* quattro pacchetti (Farsi trovare con Invenio) */
+.lp-pack-grid.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1240px) { .lp-pack-grid.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; } }
+@media (max-width: 960px) { .lp-pack-grid.is-four { grid-template-columns: minmax(0, 1fr); } }
+.lp-pack-grid.is-four .lp-price { font-size: clamp(2.3rem, 1.6rem + 1.4vw, 3.1rem); white-space: nowrap; }
+.lp-pack-grid.is-four .lp-price span { font-size: .42em; }
