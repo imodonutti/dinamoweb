@@ -1,3 +1,40 @@
+/* Effetti condivisi delle scene: scintille nei momenti chiave, lampo al cambio di passaggio, inclinazione 3D col mouse */
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#5B9BFF", "#9CC3FF", "#22C38E", "#FFFFFF", "#A78BFA"];
+  window.DWfx = {
+    burst: function (el) {
+      if (reduced || !el) return;
+      var root = el.closest(".hw, .hf, .hs"); if (!root) return;
+      var r = root.getBoundingClientRect(), b = el.getBoundingClientRect();
+      var x = b.left - r.left + b.width / 2, y = b.top - r.top + b.height / 2;
+      var ring = document.createElement("i"); ring.className = "fx-ring"; ring.style.left = x + "px"; ring.style.top = y + "px"; root.appendChild(ring);
+      setTimeout(function () { ring.remove(); }, 900);
+      for (var i = 0; i < 16; i++) {
+        var p = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+        p.className = "fx-spark"; p.style.left = x + "px"; p.style.top = y + "px";
+        p.style.setProperty("--dx", Math.cos(a) * d + "px"); p.style.setProperty("--dy", Math.sin(a) * d + "px");
+        p.style.background = COLORS[i % COLORS.length]; p.style.animationDelay = (Math.random() * 80) + "ms";
+        root.appendChild(p); setTimeout(function (q) { return function () { q.remove(); }; }(p), 1100);
+      }
+    },
+    sweep: function (root) {
+      if (reduced || !root) return;
+      var w = root.querySelector(".hw-win, .hf-win, .hs-win"); if (!w) return;
+      w.classList.remove("fx-sweep"); void w.offsetWidth; w.classList.add("fx-sweep");
+    }
+  };
+  if (reduced || !window.matchMedia("(pointer: fine)").matches) return;
+  Array.prototype.slice.call(document.querySelectorAll(".lp-hero")).forEach(function (hero) {
+    var shot = hero.querySelector(".lp-hero-shot"); if (!shot || !shot.querySelector(".hw, .hf, .hs")) return;
+    hero.addEventListener("pointermove", function (e) {
+      var b = shot.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      shot.style.setProperty("--ry", (-9 + x * 12).toFixed(2) + "deg"); shot.style.setProperty("--rx", (5 - y * 9).toFixed(2) + "deg");
+    });
+    hero.addEventListener("pointerleave", function () { shot.style.removeProperty("--ry"); shot.style.removeProperty("--rx"); });
+  });
+})();
+
 /* Dinamoweb v5 — script delle pagine servizio / landing (leggero, senza librerie) */
 (function () {
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -61,7 +98,7 @@
   var timers = [], visible = false, running = false;
   function wait(ms) { return new Promise(function (r) { timers.push(setTimeout(r, ms)); }); }
   async function setCap(html) { cap.classList.add("is-out"); await wait(250); cap.innerHTML = html; cap.classList.remove("is-out"); }
-  async function step(n) { hw.setAttribute("data-step", String(n)); await setCap(CAP[n]); }
+  async function step(n) { hw.setAttribute("data-step", String(n)); DWfx.sweep(hw); if (n === 5) setTimeout(function () { DWfx.burst(hw.querySelector(".hw-online")); }, 350); await setCap(CAP[n]); }
   async function loop() {
     if (running) return; running = true;
     while (visible) {
@@ -71,9 +108,9 @@
       await wait(900);
       await step(2); await wait(2000);
       await step(3); await wait(2600);
-      await step(4); await wait(1600); hw.classList.add("is-fixed"); await wait(1500);
+      await step(4); await wait(1600); hw.classList.add("is-fixed"); DWfx.burst(hw.querySelector(".hw-pin")); await wait(1500);
       await step(5); await wait(1300);
-      hw.classList.add("is-lead"); await setCap("<b>Venerdì</b> · online, e arriva la prima richiesta"); await wait(4200);
+      hw.classList.add("is-lead"); setTimeout(function () { DWfx.burst(hw.querySelector(".hw-notif")); }, 650); await setCap("<b>Venerdì</b> · online, e arriva la prima richiesta"); await wait(4200);
       hw.classList.add("is-out"); await wait(700);
     }
     running = false;
@@ -116,14 +153,14 @@
       visits.forEach(function (v) { v.classList.remove("on"); }); q1.textContent = ""; q2.textContent = ""; ans.textContent = "";
       hf.setAttribute("data-step", "1"); await setCap("<b>Google</b> · qualcuno cerca quello che fai"); await wait(500);
       await type(q1, "is-typing"); await wait(400);
-      hf.classList.add("is-ad"); await setCap("<b>Campagne Google</b> · in cima dal primo giorno"); await wait(1900);
-      hf.classList.add("is-rank"); await setCap("<b>Visibilità</b> · tra i primi risultati"); await wait(2600);
-      hf.setAttribute("data-step", "2"); await setCap("<b>ChatGPT</b> · la stessa domanda, a parole"); await wait(500);
+      hf.classList.add("is-ad"); DWfx.burst(hf.querySelector(".hf-ad")); await setCap("<b>Campagne Google</b> · in cima dal primo giorno"); await wait(1900);
+      hf.classList.add("is-rank"); setTimeout(function () { DWfx.burst(hf.querySelector(".hf-org .is-you")); }, 800); await setCap("<b>Visibilità</b> · tra i primi risultati"); await wait(2600);
+      hf.setAttribute("data-step", "2"); DWfx.sweep(hf); await setCap("<b>ChatGPT</b> · la stessa domanda, a parole"); await wait(500);
       await type(q2, "is-typing-q"); await wait(400);
-      hf.classList.add("is-answer"); await stream(ans, ANS); hf.classList.add("is-cited"); await setCap("<b>ChatGPT</b> · e la risposta fa il tuo nome"); await wait(2600);
-      hf.setAttribute("data-step", "3"); await setCap(FIN); await wait(500);
+      hf.classList.add("is-answer"); await stream(ans, ANS); hf.classList.add("is-cited"); DWfx.burst(hf.querySelector(".hf-src")); await setCap("<b>ChatGPT</b> · e la risposta fa il tuo nome"); await wait(2600);
+      hf.setAttribute("data-step", "3"); DWfx.sweep(hf); await setCap(FIN); await wait(500);
       for (var k = 0; k < visits.length; k++) { visits[k].classList.add("on"); await wait(650); }
-      await wait(500); hf.classList.add("is-hot"); await wait(3200);
+      await wait(500); hf.classList.add("is-hot"); DWfx.burst(hf.querySelector(".hf-visits li:nth-child(2) em")); await wait(3200);
       hf.classList.add("is-out"); await wait(700);
     }
     running = false;
@@ -172,9 +209,10 @@
           var its = items(k);
           its.forEach(function (el) { el.classList.remove("on"); });
           typed.forEach(function (el) { if (panes[k - 1].contains(el)) el.textContent = ""; });
-          show(k); await setCap(caps[k - 1]); await wait(450);
+          show(k); DWfx.sweep(sc); await setCap(caps[k - 1]); await wait(450);
           for (var j = 0; j < its.length; j++) {
             its[j].classList.add("on");
+            if (its[j].matches(".hs-done, .hs-pay, .hs-approve, .hs-toast, .hs-posts.is-review > div, .hs-tool .row:nth-child(2)")) (function (el) { setTimeout(function () { DWfx.burst(el); }, 300); })(its[j]);
             var inner = its[j].querySelectorAll("[data-t]");
             for (var q = 0; q < inner.length; q++) await type(inner[q]);
             await wait(+(its[j].getAttribute("data-wait") || 650));
