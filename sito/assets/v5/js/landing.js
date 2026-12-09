@@ -48,46 +48,40 @@
   });
 })();
 
-/* Siti web: scena animata dell'apertura (modulo che si compila, parte e riceve risposta) */
+/* Siti web: "la settimana del sito" nell'apertura (lunedì → venerdì, poi la prima richiesta) */
 (function () {
-  var hx = document.getElementById("hx");
-  if (!hx) return;
-  var fields = Array.prototype.slice.call(hx.querySelectorAll(".hx-field"));
+  var hw = document.getElementById("hw");
+  if (!hw) return;
+  var cap = hw.querySelector(".hw-cap"), bubbles = Array.prototype.slice.call(hw.querySelectorAll(".hw-chat p"));
+  var CAP = ["", "<b>Lunedì</b> · Primo Passo raccoglie le informazioni", "<b>Martedì</b> · la struttura delle pagine", "<b>Mercoledì</b> · grafica, foto e testi",
+             "<b>Giovedì</b> · le tue correzioni", "<b>Venerdì</b> · online"];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var STATES = ["is-ready", "is-sent", "is-reply", "is-replied", "is-out"];
-  var timers = [], visible = true, running = false;
-  function fillAll() { fields.forEach(function (f) { var em = f.querySelector("em"); em.textContent = em.getAttribute("data-t"); }); }
-  if (reduced) { fillAll(); hx.classList.add("is-sent", "is-reply", "is-replied"); return; }
+  function finale() { hw.setAttribute("data-step", "5"); hw.classList.add("is-lead"); cap.innerHTML = "<b>Venerdì</b> · online, e arriva la prima richiesta"; }
+  if (reduced) { finale(); return; }
+  var timers = [], visible = false, running = false;
   function wait(ms) { return new Promise(function (r) { timers.push(setTimeout(r, ms)); }); }
-  function type(f) {
-    var em = f.querySelector("em"), t = em.getAttribute("data-t"), i = 0;
-    f.classList.add("is-typing");
-    return new Promise(function (r) {
-      (function step() {
-        em.textContent = t.slice(0, ++i);
-        if (i < t.length) timers.push(setTimeout(step, 28 + Math.random() * 45));
-        else { f.classList.remove("is-typing"); r(); }
-      })();
-    });
-  }
-  function reset() { STATES.forEach(function (c) { hx.classList.remove(c); }); fields.forEach(function (f) { f.querySelector("em").textContent = ""; }); }
+  async function setCap(html) { cap.classList.add("is-out"); await wait(250); cap.innerHTML = html; cap.classList.remove("is-out"); }
+  async function step(n) { hw.setAttribute("data-step", String(n)); await setCap(CAP[n]); }
   async function loop() {
     if (running) return; running = true;
     while (visible) {
-      reset(); await wait(700);
-      for (var k = 0; k < fields.length; k++) { await type(fields[k]); await wait(250); }
-      hx.classList.add("is-ready"); await wait(700);
-      hx.classList.remove("is-ready"); hx.classList.add("is-sent"); await wait(900);
-      hx.classList.add("is-reply"); await wait(1600);
-      hx.classList.add("is-replied"); await wait(3800);
-      hx.classList.add("is-out"); await wait(700);
+      hw.classList.remove("is-lead", "is-fixed", "is-out"); bubbles.forEach(function (b) { b.classList.remove("on"); });
+      await step(1); await wait(500);
+      for (var k = 0; k < bubbles.length; k++) { bubbles[k].classList.add("on"); await wait(k % 2 ? 750 : 1000); }
+      await wait(900);
+      await step(2); await wait(2000);
+      await step(3); await wait(2600);
+      await step(4); await wait(1600); hw.classList.add("is-fixed"); await wait(1500);
+      await step(5); await wait(1300);
+      hw.classList.add("is-lead"); await setCap("<b>Venerdì</b> · online, e arriva la prima richiesta"); await wait(4200);
+      hw.classList.add("is-out"); await wait(700);
     }
     running = false;
   }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (en) {
       visible = en[0].isIntersecting;
-      if (visible) loop(); else { timers.forEach(clearTimeout); timers = []; running = false; fillAll(); hx.classList.add("is-sent", "is-reply", "is-replied"); }
-    }).observe(hx);
-  } else loop();
+      if (visible) loop(); else { timers.forEach(clearTimeout); timers = []; running = false; hw.classList.remove("is-out"); finale(); }
+    }).observe(hw);
+  } else { visible = true; loop(); }
 })();
