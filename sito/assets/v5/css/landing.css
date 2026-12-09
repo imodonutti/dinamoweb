@@ -691,3 +691,4 @@ html.is-lp .site-header .container { grid-template-columns: 1fr auto; }
   background: radial-gradient(50% 50% at 50% 50%, rgba(91,155,255,.55), transparent 70%); filter: blur(24px); animation: fx-pulse 4s ease-in-out infinite; }
 @keyframes fx-pulse { 50% { opacity: .55; transform: scaleX(.9); } }
 .hw-win::before, .hf-win::before, .hs-win::before { padding: 2px; background: conic-gradient(from var(--fx-a), transparent 0 55%, rgba(91,155,255,1) 70%, #DDD6FE 80%, rgba(34,195,142,1) 88%, transparent 97%); }
+.lp-tag.is-big { background: rgba(167,139,250,.14); border-color: rgba(167,139,250,.6); color: #E4DCFF; }
