@@ -85,3 +85,53 @@
     }).observe(hw);
   } else { visible = true; loop(); }
 })();
+
+/* Farsi trovare: la stessa domanda su Google, su ChatGPT, poi le visite in Invenio */
+(function () {
+  var hf = document.getElementById("hf");
+  if (!hf) return;
+  var cap = hf.querySelector(".hf-cap"), q1 = hf.querySelector(".hf-search em"), q2 = hf.querySelector(".hf-q"), ans = hf.querySelector(".hf-a p");
+  var visits = Array.prototype.slice.call(hf.querySelectorAll(".hf-visits li"));
+  var ANS = ans.innerHTML, FIN = "<b>Invenio</b> · chi ti visita, anche se non scrive";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function finale() { hf.setAttribute("data-step", "3"); hf.classList.add("is-hot"); visits.forEach(function (v) { v.classList.add("on"); }); cap.innerHTML = FIN; }
+  if (reduced) { finale(); return; }
+  var timers = [], visible = false, running = false;
+  function wait(ms) { return new Promise(function (r) { timers.push(setTimeout(r, ms)); }); }
+  async function setCap(html) { cap.classList.add("is-out"); await wait(250); cap.innerHTML = html; cap.classList.remove("is-out"); }
+  async function type(el, cls) {
+    var t = el.getAttribute("data-t"); hf.classList.add(cls);
+    for (var i = 1; i <= t.length; i++) { el.textContent = t.slice(0, i); await wait(26 + Math.random() * 40); }
+    hf.classList.remove(cls);
+  }
+  async function stream(el, html) {  // la risposta compare parola per parola, poi torna il grassetto
+    var words = el.getAttribute("data-t").split(" ");
+    for (var i = 1; i <= words.length; i++) { el.textContent = words.slice(0, i).join(" "); await wait(70 + Math.random() * 60); }
+    el.innerHTML = html;
+  }
+  async function loop() {
+    if (running) return; running = true;
+    while (visible) {
+      hf.classList.remove("is-ad", "is-rank", "is-answer", "is-cited", "is-hot", "is-out");
+      visits.forEach(function (v) { v.classList.remove("on"); }); q1.textContent = ""; q2.textContent = ""; ans.textContent = "";
+      hf.setAttribute("data-step", "1"); await setCap("<b>Google</b> · qualcuno cerca quello che fai"); await wait(500);
+      await type(q1, "is-typing"); await wait(400);
+      hf.classList.add("is-ad"); await setCap("<b>Campagne Google</b> · in cima dal primo giorno"); await wait(1900);
+      hf.classList.add("is-rank"); await setCap("<b>Visibilità</b> · tra i primi risultati"); await wait(2600);
+      hf.setAttribute("data-step", "2"); await setCap("<b>ChatGPT</b> · la stessa domanda, a parole"); await wait(500);
+      await type(q2, "is-typing-q"); await wait(400);
+      hf.classList.add("is-answer"); await stream(ans, ANS); hf.classList.add("is-cited"); await setCap("<b>ChatGPT</b> · e la risposta fa il tuo nome"); await wait(2600);
+      hf.setAttribute("data-step", "3"); await setCap(FIN); await wait(500);
+      for (var k = 0; k < visits.length; k++) { visits[k].classList.add("on"); await wait(650); }
+      await wait(500); hf.classList.add("is-hot"); await wait(3200);
+      hf.classList.add("is-out"); await wait(700);
+    }
+    running = false;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible) loop(); else { timers.forEach(clearTimeout); timers = []; running = false; hf.classList.remove("is-out"); finale(); }
+    }).observe(hf);
+  } else { visible = true; loop(); }
+})();
