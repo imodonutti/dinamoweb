@@ -135,3 +135,61 @@
     }).observe(hf);
   } else { visible = true; loop(); }
 })();
+
+/* Scene animate delle pagine servizio ([data-scene]): schede, didascalia, riquadri in ordine, testi che si scrivono */
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.slice.call(document.querySelectorAll("[data-scene]")).forEach(function (sc) {
+    var caps = JSON.parse(sc.getAttribute("data-caps")), n = caps.length;
+    var tabs = Array.prototype.slice.call(sc.querySelectorAll(".hs-tabs span")), prog = sc.querySelector(".hs-prog"), cap = sc.querySelector(".hs-cap");
+    var panes = Array.prototype.slice.call(sc.querySelectorAll(".hs-pane"));
+    var typed = Array.prototype.slice.call(sc.querySelectorAll("[data-t]"));
+    function items(k) { return Array.prototype.slice.call(panes[k - 1].querySelectorAll("[data-seq]")); }
+    function show(k) {
+      sc.setAttribute("data-step", String(k));
+      panes.forEach(function (p, i) { p.classList.toggle("is-cur", i === k - 1); });
+      tabs.forEach(function (t, i) { t.classList.toggle("is-cur", i === k - 1); t.classList.toggle("is-done", i < k - 1); });
+      prog.style.width = (100 * k / n) + "%";
+    }
+    function finale() {
+      show(n); cap.innerHTML = caps[n - 1];
+      items(n).forEach(function (el) { el.classList.add("on"); });
+      typed.forEach(function (el) { el.textContent = el.getAttribute("data-t"); });
+    }
+    if (reduced) { finale(); return; }
+    var timers = [], visible = false, running = false;
+    function wait(ms) { return new Promise(function (r) { timers.push(setTimeout(r, ms)); }); }
+    async function setCap(html) { cap.classList.add("is-out"); await wait(250); cap.innerHTML = html; cap.classList.remove("is-out"); }
+    async function type(el) {
+      var t = el.getAttribute("data-t"), w = t.split(" ");
+      for (var i = 1; i <= w.length; i++) { el.textContent = w.slice(0, i).join(" "); await wait(60 + Math.random() * 60); }
+    }
+    async function loop() {
+      if (running) return; running = true;
+      while (visible) {
+        sc.classList.remove("is-out");
+        for (var k = 1; k <= n && visible; k++) {
+          var its = items(k);
+          its.forEach(function (el) { el.classList.remove("on"); });
+          typed.forEach(function (el) { if (panes[k - 1].contains(el)) el.textContent = ""; });
+          show(k); await setCap(caps[k - 1]); await wait(450);
+          for (var j = 0; j < its.length; j++) {
+            its[j].classList.add("on");
+            var inner = its[j].querySelectorAll("[data-t]");
+            for (var q = 0; q < inner.length; q++) await type(inner[q]);
+            await wait(+(its[j].getAttribute("data-wait") || 650));
+          }
+          await wait(k === n ? 3400 : 1500);
+        }
+        sc.classList.add("is-out"); await wait(700);
+      }
+      running = false;
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        if (visible) loop(); else { timers.forEach(clearTimeout); timers = []; running = false; sc.classList.remove("is-out"); finale(); }
+      }).observe(sc);
+    } else { visible = true; loop(); }
+  });
+})();

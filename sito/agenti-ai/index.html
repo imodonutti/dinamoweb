@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/v5/css/style.css?v=202611301140">
-<link rel="stylesheet" href="/assets/v5/css/landing.css?v=202611301140">
+<link rel="stylesheet" href="/assets/v5/css/style.css?v=202612091300">
+<link rel="stylesheet" href="/assets/v5/css/landing.css?v=202612091300">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Agenti AI e automazioni per aziende","provider":{"@type":"ProfessionalService","name":"Dinamoweb S.r.l.","telephone":"+39 0523 1998388","address":{"@type":"PostalAddress","streetAddress":"Via Conciliazione 58/C","postalCode":"29122","addressLocality":"Piacenza","addressCountry":"IT"}},
  "areaServed":"IT","offers":[{"@type":"Offer","name":"Assistenza tecnica","price":"900","priceCurrency":"EUR"},{"@type":"Offer","name":"Agente per l'ufficio","price":"1500","priceCurrency":"EUR"}]}
@@ -27,7 +27,7 @@
 
 <header class="site-header" id="top">
   <div class="container">
-    <a class="logo" href="/" aria-label="Dinamoweb, home"><img src="/assets/img/logo-dinamoweb.svg?v=202611301140" alt="Dinamoweb" width="93" height="40"></a>
+    <a class="logo" href="/" aria-label="Dinamoweb, home"><img src="/assets/img/logo-dinamoweb.svg?v=202612091300" alt="Dinamoweb" width="93" height="40"></a>
     <nav class="nav lp-out" id="nav" aria-label="Menu principale">
       <a href="/servizi/">Servizi</a>
       <a href="/#giornata">Agenti AI</a>
@@ -59,12 +59,36 @@
         <ul class="lp-trust" aria-label="Perché fidarsi"><li><strong>28</strong> anni di web</li><li><strong>650+</strong> progetti</li><li class="lp-logo"><img class="logo-gp" src="/assets/img/partner/google-partner-bianco.svg?v=202611301140" alt="Google Partner" width="492" height="219" loading="lazy"></li><li class="lp-logo"><img class="logo-sp" src="/assets/img/partner/shopify-partner-bianco.svg?v=202611301140" alt="Shopify Partners" width="718" height="121" loading="lazy"></li><li class="lp-logo"><img class="logo-ci" src="/assets/img/partner/confindustria-piacenza-bianco.svg?v=202611301140" alt="Socio Confindustria Piacenza" width="853" height="238" loading="lazy"></li></ul>
       </div>
       <figure class="lp-hero-shot">
-        <div class="lp-browser mk-chat" aria-hidden="true">
-          <span class="lp-dots"><i></i><i></i><i></i><b>Assistenza tecnica · 21:40</b></span>
-          <div class="mk-msgs">
-            <p class="in">La macchina segna errore E14 e si ferma. Cosa devo fare?</p>
-            <p class="out"><small>Assistente tecnico AI</small>E14 indica il filtro dell'aria intasato. Ti mando i 3 passi del manuale per pulirlo. Se l'errore resta, apro subito una richiesta al tecnico.</p>
-            <p class="act"><span>Manuale · cap. 4.pdf</span><b>Apri richiesta al tecnico</b></p>
+        <div class="hs hs-ai" data-scene data-caps='["<b>Posta</b> · l&#39;agente legge e smista le email", "<b>Assistenza</b> · risponde anche alle 21:40", "<b>Tu approvi</b> · il preventivo è già pronto"]' data-step="3" aria-hidden="true">
+          <div class="hs-top">
+            <div class="hs-tabs"><span>Posta</span><span>Assistenza</span><span>Tu approvi</span><i class="hs-prog"></i></div>
+            <p class="hs-cap"><b>Tu approvi</b> · il preventivo è già pronto</p>
+          </div>
+          <div class="hs-win"><span class="hs-demo">Esempio</span>
+            <div class="hs-pane hs-p1">
+              <p class="hs-h">Posta in arrivo <small>8:02</small></p>
+              <ul class="hs-mail">
+                <li data-seq><b>Richiesta prezzo serie K inox</b><span>Preventivo</span></li>
+                <li data-seq><b>La macchina segna errore E14</b><span class="as">Assistenza</span></li>
+                <li data-seq><b>Conferma ordine n° 2418</b><span class="or">Ordine</span></li>
+                <li data-seq><b>Offerta imperdibile!!!</b><span class="sp">Ignorata</span></li>
+              </ul>
+            </div>
+            <div class="hs-pane hs-p2">
+              <div class="hs-chat">
+                <p class="in" data-seq>La macchina segna errore E14 e si ferma. Cosa devo fare?</p>
+                <p class="out" data-seq><small>Agente AI · assistenza</small><span data-t="E14 indica il filtro dell'aria intasato. Ti mando i 3 passi del manuale per pulirlo: se l'errore resta, avviso subito il tecnico.">E14 indica il filtro dell'aria intasato. Ti mando i 3 passi del manuale per pulirlo: se l'errore resta, avviso subito il tecnico.</span></p>
+                <p class="att" data-seq>Manuale · capitolo 4.pdf</p>
+              </div>
+            </div>
+            <div class="hs-pane hs-p3">
+              <div class="hs-draft">
+                <p class="hs-h">Bozza di preventivo <small>preparata dall'agente</small></p>
+                <dl><dt>Cliente</dt><dd>Richiesta prezzo serie K inox</dd><dt>Articolo</dt><dd>Serie K · acciaio inox · 40 pezzi</dd><dt>Consegna</dt><dd>10 giorni lavorativi</dd></dl>
+                <span class="hs-approve" data-seq>Approva e invia</span>
+              </div>
+              <p class="hs-done" data-seq>Inviato · 1 h 30 restituite stamattina</p>
+            </div>
           </div>
         </div>
       </figure>
@@ -189,6 +213,6 @@
   <a class="btn btn-primary" href="#preventivo">Prenota la mezz'ora <span class="arrow" aria-hidden="true">→</span></a>
 </div>
 
-<script src="/assets/v5/js/landing.js?v=202611301140"></script>
+<script src="/assets/v5/js/landing.js?v=202612091300"></script>
 </body>
 </html>
