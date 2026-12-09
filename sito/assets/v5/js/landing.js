@@ -47,3 +47,47 @@
     form.querySelector("button").disabled = true;
   });
 })();
+
+/* Siti web: scena animata dell'apertura (modulo che si compila, parte e riceve risposta) */
+(function () {
+  var hx = document.getElementById("hx");
+  if (!hx) return;
+  var fields = Array.prototype.slice.call(hx.querySelectorAll(".hx-field"));
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STATES = ["is-ready", "is-sent", "is-reply", "is-replied", "is-out"];
+  var timers = [], visible = true, running = false;
+  function fillAll() { fields.forEach(function (f) { var em = f.querySelector("em"); em.textContent = em.getAttribute("data-t"); }); }
+  if (reduced) { fillAll(); hx.classList.add("is-sent", "is-reply", "is-replied"); return; }
+  function wait(ms) { return new Promise(function (r) { timers.push(setTimeout(r, ms)); }); }
+  function type(f) {
+    var em = f.querySelector("em"), t = em.getAttribute("data-t"), i = 0;
+    f.classList.add("is-typing");
+    return new Promise(function (r) {
+      (function step() {
+        em.textContent = t.slice(0, ++i);
+        if (i < t.length) timers.push(setTimeout(step, 28 + Math.random() * 45));
+        else { f.classList.remove("is-typing"); r(); }
+      })();
+    });
+  }
+  function reset() { STATES.forEach(function (c) { hx.classList.remove(c); }); fields.forEach(function (f) { f.querySelector("em").textContent = ""; }); }
+  async function loop() {
+    if (running) return; running = true;
+    while (visible) {
+      reset(); await wait(700);
+      for (var k = 0; k < fields.length; k++) { await type(fields[k]); await wait(250); }
+      hx.classList.add("is-ready"); await wait(700);
+      hx.classList.remove("is-ready"); hx.classList.add("is-sent"); await wait(900);
+      hx.classList.add("is-reply"); await wait(1600);
+      hx.classList.add("is-replied"); await wait(3800);
+      hx.classList.add("is-out"); await wait(700);
+    }
+    running = false;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible) loop(); else { timers.forEach(clearTimeout); timers = []; running = false; fillAll(); hx.classList.add("is-sent", "is-reply", "is-replied"); }
+    }).observe(hx);
+  } else loop();
+})();
