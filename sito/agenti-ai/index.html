@@ -9,13 +9,16 @@
 <meta name="theme-color" content="#0C0C0C">
 <script>
   // versione per le campagne: ?lp=1 toglie menu e link in uscita; ?citta=Cremona personalizza il titolo
-  (function () { var q = new URLSearchParams(location.search); if (q.get("lp") === "1") document.documentElement.classList.add("is-lp"); })();
+  (function () { var q = new URLSearchParams(location.search); if (q.get("lp") === "1") document.documentElement.classList.add("is-lp");
+    // hero con ingresso da film e profondità (fx2); ?fx=1 mostra la versione precedente
+    if (q.get("fx") !== "1") { var h = document.documentElement; h.classList.add("fx2"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash && !q.get("lp")) h.classList.add("fx2-intro", "fx2-copy"); } })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/v5/css/style.css?v=202612091500">
 <link rel="stylesheet" href="/assets/v5/css/landing.css?v=202612091500">
+<link rel="stylesheet" href="/assets/v5/css/fx2.css?v=202612101200">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Agenti AI e automazioni per aziende","provider":{"@type":"ProfessionalService","name":"Dinamoweb S.r.l.","telephone":"+39 0523 1998388","address":{"@type":"PostalAddress","streetAddress":"Via Conciliazione 58/C","postalCode":"29122","addressLocality":"Piacenza","addressCountry":"IT"}},
  "areaServed":"IT","offers":[{"@type":"Offer","name":"Assistenza tecnica","price":"900","priceCurrency":"EUR"},{"@type":"Offer","name":"Agente per l'ufficio","price":"1500","priceCurrency":"EUR"}]}
@@ -213,5 +216,6 @@
 </div>
 
 <script src="/assets/v5/js/landing.js?v=202612091500"></script>
+<script src="/assets/v5/js/fx2.js?v=202612101200"></script>
 </body>
 </html>

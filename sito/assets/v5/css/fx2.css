@@ -20,13 +20,14 @@ html.fx2.fx2-copy .lp-hero h1 { -webkit-mask-position: 100% 0; mask-position: 10
 html.fx2 .site-header { transition: opacity .8s; }
 
 /* --- 2 · Profondità a strati: ogni pezzo si muove per conto suo --- */
-html.fx2 .hw { --px: 0; --py: 0; perspective: 1400px; }
-html.fx2 .hw-top { translate: calc(var(--px) * -10px) calc(var(--py) * -6px); }
-html.fx2 .hw-chat { translate: calc(var(--px) * 26px) calc(var(--py) * 18px); }
-html.fx2 .hw-pin { translate: calc(var(--px) * 34px) calc(var(--py) * 22px); }
+html.fx2 :is(.hw, .hf, .hs) { --px: 0; --py: 0; perspective: 1400px; }
+html.fx2 :is(.hw-top, .hf-top, .hs-top) { translate: calc(var(--px) * -10px) calc(var(--py) * -6px); }
+html.fx2 :is(.hw-win, .hf-win, .hs-win) { translate: calc(var(--px) * 6px) calc(var(--py) * 4px); }
+html.fx2 :is(.hw-chat, .hs-done, .hs-pay, .hs-approve, .hf-tag, .hf-src, .hs-demo, .hf-demo) { translate: calc(var(--px) * 22px) calc(var(--py) * 14px); }
+html.fx2 :is(.hw-pin, .hs-toast, .hf-org .is-you) { translate: calc(var(--px) * 30px) calc(var(--py) * 20px); }
 html.fx2 .hw-phone { translate: calc(var(--px) * 46px) calc(var(--py) * 30px); rotate: y calc(var(--px) * -14deg); z-index: 6; }
-html.fx2 .hw-top, html.fx2 .hw-chat, html.fx2 .hw-pin, html.fx2 .hw-phone, html.fx2 .fx2-chip { transition-property: opacity, transform, translate, rotate, background, color, border-color, box-shadow; }
-html.fx2 .hw-chat { box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 50px -14px rgba(91,155,255,.8); }
+html.fx2 :is(.hw-top, .hf-top, .hs-top, .hw-chat, .hw-pin, .hw-phone, .fx2-chip, .hs-done, .hs-toast, .hf-org .is-you) { transition-property: opacity, transform, translate, rotate, background, color, border-color, box-shadow, filter; }
+html.fx2 :is(.hw-chat, .hs-toast, .hs-done) { box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 50px -14px rgba(91,155,255,.8); }
 html.fx2 .hw-pin { box-shadow: 0 18px 30px -12px rgba(0,0,0,.9); }
 
 /* etichette che escono dal bordo della finestra al venerdì */
@@ -69,6 +70,7 @@ html.fx2 .hw.is-lead .hw-phone { animation: fx2-phone 1.3s cubic-bezier(.2,.9,.2
   100% { opacity: 1; transform: none; filter: none; } }
 html.fx2 .hw.is-lead .hw-win { filter: brightness(.7) saturate(.8); }
 
+
 /* onda d'urto che attraversa tutta la hero */
 .fx2-wave { position: absolute; z-index: 8; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
   border: 2px solid rgba(156,195,255,.95); box-shadow: 0 0 30px rgba(91,155,255,.9), inset 0 0 30px rgba(91,155,255,.6); animation: fx2-wave 1.3s cubic-bezier(.1,.6,.3,1) forwards; }
@@ -77,11 +79,84 @@ html.fx2 .hw.is-lead .hw-win { filter: brightness(.7) saturate(.8); }
 .fx2-flash { position: absolute; inset: -20%; z-index: 9; pointer-events: none; background: radial-gradient(40% 40% at var(--fx, 70%) var(--fy, 80%), rgba(200,220,255,.55), transparent 70%); animation: fx2-flash .8s ease-out forwards; }
 @keyframes fx2-flash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
 
+/* ===== Colpi di scena delle altre pagine ===== */
+/* lampo per ogni pezzo che si incastra / ogni clip girata */
+.fx2-snap { position: absolute; z-index: 8; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; pointer-events: none; background: #fff;
+  box-shadow: 0 0 20px 8px rgba(200,222,255,.9), 0 0 60px 20px rgba(91,155,255,.6); animation: fx2-snap .6s ease-out forwards; }
+@keyframes fx2-snap { 0% { opacity: 1; transform: scale(.4); } 30% { opacity: 1; transform: scale(2.4); } 100% { opacity: 0; transform: scale(5); } }
+
+/* Farsi trovare: onda radar quando il tuo risultato sale in cima */
+.fx2-radar { position: absolute; z-index: 3; width: 40em; height: 40em; margin: -20em 0 0 -20em; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: conic-gradient(from 0deg, transparent 0 75%, rgba(34,195,142,.0) 75%, rgba(34,195,142,.35) 98%, rgba(200,255,230,.8) 100%);
+  -webkit-mask-image: radial-gradient(circle, #000 0 30%, transparent 70%); mask-image: radial-gradient(circle, #000 0 30%, transparent 70%); }
+.fx2-radar.on { animation: fx2-radar 1.8s cubic-bezier(.3,.1,.3,1) forwards; }
+@keyframes fx2-radar { 0% { opacity: 0; transform: rotate(0) scale(.4); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: rotate(540deg) scale(1.1); } }
+html.fx2 .hf-org li { transition-duration: .9s; }
+html.fx2 .hf.is-rank .hf-org .is-you { box-shadow: 0 0 0 1px rgba(34,195,142,.8), 0 0 50px -4px rgba(34,195,142,.9), 0 24px 40px -18px rgba(0,0,0,.9); z-index: 2; }
+html.fx2 .hf.is-answer .hf-a { box-shadow: 0 0 60px -12px rgba(91,155,255,.8); }
+
+/* Foto e video: otturatore che si chiude e si riapre con il flash, formati che si aprono a ventaglio */
+@property --ir { syntax: "<percentage>"; inherits: false; initial-value: 200%; }
+.fx2-shutter { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, transparent calc(var(--ir) * .75), #05060A calc(var(--ir) * .75 + .5%)); }
+.fx2-shutter::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; }
+.fx2-shutter.on { animation: fx2-iris 1s cubic-bezier(.6,0,.3,1) forwards; }
+.fx2-shutter.on::after { animation: fx2-flashw .7s .42s ease-out forwards; }
+@keyframes fx2-iris { 0% { opacity: 1; --ir: 200%; } 42% { --ir: 0%; } 92% { opacity: 1; } 100% { opacity: 0; --ir: 200%; } }
+@keyframes fx2-flashw { 0% { opacity: .95; } 100% { opacity: 0; } }
+html.fx2 .hs-video .hs-clips { perspective: 600px; }
+html.fx2 .hs-video .hs-clips span:not(.on) { transform: translate3d(0, -2.2em, 120px) rotateX(-70deg); }
+html.fx2 .hs-video .hs-formats { perspective: 800px; }
+html.fx2 .hs-video .hs-formats > div:not(.on) { transform: translate3d(-40%, 10%, -200px) rotateY(75deg) scale(.6); }
+html.fx2 .hs-video .hs-formats > div { transition: opacity .5s, transform 1s cubic-bezier(.2,1.35,.3,1); }
+html.fx2 .hs-video .hs-formats > div.on i { box-shadow: 0 0 40px -6px rgba(255,170,80,.7); }
+
+/* Agenti AI: le email arrivano come carte distribuite, lo spam cade via, la risposta parte come una cometa */
+html.fx2 .hs-ai .hs-mail { perspective: 700px; }
+html.fx2 .hs-ai .hs-mail li:not(.on) { transform: translate3d(0, -3em, -260px) rotateX(60deg); }
+html.fx2 .hs-ai .hs-mail li { transition: opacity .4s, transform .8s cubic-bezier(.2,1.3,.3,1), background .4s, border-color .4s; }
+html.fx2 .hs-ai .hs-mail li.on:nth-child(4) { animation: fx2-trash 1s 1.1s cubic-bezier(.5,0,.8,.4) forwards; transform-origin: 10% 100%; }
+@keyframes fx2-trash { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(3em) rotate(9deg) scale(.85); filter: blur(2px); } }
+.fx2-comet { position: absolute; z-index: 9; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none; background: #fff;
+  box-shadow: 0 0 14px 6px rgba(200,222,255,.95), 0 0 40px 14px rgba(91,155,255,.8); animation: fx2-comet 1.1s cubic-bezier(.5,0,.75,.5) forwards; }
+.fx2-comet::after { content: ""; position: absolute; right: 50%; top: 50%; width: 180px; height: 4px; margin-top: -2px; border-radius: 4px; transform-origin: 100% 50%;
+  transform: rotate(var(--ang, 0rad)); background: linear-gradient(90deg, transparent, rgba(156,195,255,.9)); }
+@keyframes fx2-comet { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.4); } }
+
+/* E-commerce: i prodotti girano come carte, gli ordini arrivano a cascata */
+html.fx2 .hs-shop .hs-grid { perspective: 800px; }
+html.fx2 .hs-shop .hs-grid > div:not(.on) { transform: rotateX(-95deg) translateY(-1em); transform-origin: 50% 0; }
+html.fx2 .hs-shop .hs-grid > div { transform-origin: 50% 0; transition: opacity .3s, transform .9s cubic-bezier(.2,1.4,.3,1); }
+.fx2-order { position: absolute; z-index: 6; margin: 0; white-space: nowrap; min-width: max-content; display: grid; gap: .25em; padding: .9em 1.1em; border-radius: 12px; font-size: .9em; color: #141824; background: rgba(240,244,252,.96);
+  opacity: 0; animation: fx2-order .7s cubic-bezier(.2,1.4,.3,1) forwards; scale: calc(1 - var(--i) * .05); filter: brightness(calc(1 - var(--i) * .1)); }
+@keyframes fx2-order { 0% { opacity: 0; transform: translateY(-3em) rotateX(40deg); } 100% { opacity: 1; transform: none; } }
+html.fx2 .hs-shop .hs-pay.on { box-shadow: 0 0 40px -4px rgba(34,195,142,.9); }
+
+/* Social: i post volano nel calendario, il timbro "Approvato" batte sul post */
+html.fx2 .hs-social .hs-cal span:not(.on) { transform: translate(-9em, -6em) rotate(-24deg) scale(1.5); }
+html.fx2 .hs-social .hs-cal span { transition: opacity .4s, transform .9s cubic-bezier(.2,1.3,.3,1); box-shadow: 0 14px 30px -12px rgba(0,0,0,.9); }
+html.fx2 .hs-social .hs-posts { perspective: 800px; }
+html.fx2 .hs-social .hs-posts:not(.is-review) > div:not(.on) { transform: translate3d(0, 2em, -220px) rotateY(-35deg); }
+html.fx2 .hs-social .hs-posts.is-review > div.on em { animation: fx2-stamp .5s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes fx2-stamp { 0% { opacity: 0; transform: scale(3) rotate(-14deg); } 70% { opacity: 1; transform: scale(.92) rotate(-6deg); } 100% { opacity: 1; transform: rotate(-6deg); } }
+
+/* App su misura: il caos che fluttua, poi lo strumento che si monta a incastro */
+html.fx2 .hs-app .hs-mess span.on { animation: fx2-drift 3.2s ease-in-out infinite alternate; }
+html.fx2 .hs-app .hs-mess .x2.on { animation-duration: 2.6s; animation-delay: -.8s; } html.fx2 .hs-app .hs-mess .x3.on { animation-duration: 3.6s; animation-delay: -1.4s; }
+html.fx2 .hs-app .hs-mess .x4.on { animation-duration: 2.9s; animation-delay: -.3s; } html.fx2 .hs-app .hs-mess .x5.on { animation-duration: 3.3s; animation-delay: -2s; }
+@keyframes fx2-drift { 0% { translate: 0 0; } 50% { translate: .6em -.5em; } 100% { translate: -.5em .4em; } }
+html.fx2 .hs-app .hs-mess span:not(.on) { transform: translateY(-1.5em) rotate(-12deg) scale(1.3); }
+html.fx2 .hs-app .hs-tool .row:nth-of-type(2):not(.on) { transform: translateX(-110%) rotate(-4deg); }
+html.fx2 .hs-app .hs-tool .row:nth-of-type(3):not(.on) { transform: translateX(110%) rotate(4deg); }
+html.fx2 .hs-app .hs-tool .row:nth-of-type(4):not(.on) { transform: translateY(160%) scale(.9); }
+html.fx2 .hs-app .hs-tool .row { transition: opacity .3s, transform .75s cubic-bezier(.2,1.45,.3,1); }
+html.fx2 .hs-app .hs-map > i.on { box-shadow: 0 0 16px rgba(91,155,255,.9); }
+
 @media (max-width: 960px) {
   .fx2-chip { font-size: .85em; }
   .fx2-chip.c1 { left: 1%; top: 30%; } .fx2-chip.c2 { left: 3%; top: 64%; } .fx2-chip.c3 { left: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.fx2 .hw-phone, html.fx2 .hw.is-lead .hw-phone { animation: none; }
-  .fx2-scan, .fx2-wave, .fx2-flash { display: none; }
+  html.fx2 .hw-phone, html.fx2 .hw.is-lead .hw-phone, html.fx2 .hs-app .hs-mess span.on, html.fx2 .hs-ai .hs-mail li.on:nth-child(4) { animation: none; }
+  .fx2-scan, .fx2-wave, .fx2-flash, .fx2-shutter, .fx2-radar, .fx2-comet, .fx2-snap, .fx2-order { display: none; }
 }
