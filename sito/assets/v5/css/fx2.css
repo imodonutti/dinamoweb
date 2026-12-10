@@ -1,0 +1,87 @@
+/* ===== Hero "fx2": ingresso da film, profondità a strati, colpo di scena (solo con html.fx2) ===== */
+
+/* --- 1 · Ingresso da film --- */
+html.fx2-intro { overflow: hidden; }
+html.fx2-intro .lp-hero { overflow: visible; z-index: 60; }
+html.fx2-intro .lp-hero-shot { z-index: 61; }
+html.fx2-intro .site-header, html.fx2-intro .lp-hero-copy > * { opacity: 0; }
+.fx2-veil { position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  background: radial-gradient(60% 55% at 50% 50%, rgba(37,99,235,.28), transparent 70%), #07080B; }
+.fx2-skip { position: fixed; z-index: 70; right: 1.4rem; bottom: 1.4rem; font: 500 .72rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: #9AA4B5; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: .65rem .95rem; cursor: pointer; }
+.fx2-skip:hover { color: #fff; border-color: rgba(156,195,255,.6); }
+
+/* testi che entrano dopo l'atterraggio */
+html.fx2 .lp-hero-copy > * { transition: opacity .7s, transform .9s cubic-bezier(.2,.8,.2,1), filter .7s; }
+html.fx2.fx2-copy .lp-hero-copy > * { opacity: 0; transform: translateY(26px); filter: blur(8px); }
+html.fx2 .lp-hero h1 { -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%); mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.4s cubic-bezier(.3,.7,.2,1), mask-position 1.4s cubic-bezier(.3,.7,.2,1), opacity .5s, transform .9s cubic-bezier(.2,.8,.2,1), filter .7s; }
+html.fx2.fx2-copy .lp-hero h1 { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+html.fx2 .site-header { transition: opacity .8s; }
+
+/* --- 2 · Profondità a strati: ogni pezzo si muove per conto suo --- */
+html.fx2 .hw { --px: 0; --py: 0; perspective: 1400px; }
+html.fx2 .hw-top { translate: calc(var(--px) * -10px) calc(var(--py) * -6px); }
+html.fx2 .hw-chat { translate: calc(var(--px) * 26px) calc(var(--py) * 18px); }
+html.fx2 .hw-pin { translate: calc(var(--px) * 34px) calc(var(--py) * 22px); }
+html.fx2 .hw-phone { translate: calc(var(--px) * 46px) calc(var(--py) * 30px); rotate: y calc(var(--px) * -14deg); z-index: 6; }
+html.fx2 .hw-top, html.fx2 .hw-chat, html.fx2 .hw-pin, html.fx2 .hw-phone, html.fx2 .fx2-chip { transition-property: opacity, transform, translate, rotate, background, color, border-color, box-shadow; }
+html.fx2 .hw-chat { box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 50px -14px rgba(91,155,255,.8); }
+html.fx2 .hw-pin { box-shadow: 0 18px 30px -12px rgba(0,0,0,.9); }
+
+/* etichette che escono dal bordo della finestra al venerdì */
+.fx2-chip { position: absolute; z-index: 7; display: none; align-items: center; gap: .5em; padding: .65em .95em; border-radius: 999px; white-space: nowrap;
+  font: 600 .92em/1 var(--f-sans); color: #E9F0FF; background: rgba(20,26,38,.88); border: 1px solid rgba(156,195,255,.45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 20px 40px -16px rgba(0,0,0,.95), 0 0 34px -8px rgba(91,155,255,.75);
+  opacity: 0; transform: translate3d(0, 14px, 0) scale(.6); transition-duration: .7s; transition-timing-function: cubic-bezier(.2,1.6,.35,1); }
+.fx2-chip::before { content: "✓"; display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: #22C38E; color: #04130D; font-size: .8em; }
+html.fx2 .fx2-chip { display: inline-flex; }
+.fx2-chip.c1 { left: -7%; top: 24%; translate: calc(var(--px) * 60px) calc(var(--py) * 36px); }
+.fx2-chip.c2 { left: -3%; top: 62%; translate: calc(var(--px) * 72px) calc(var(--py) * 44px); }
+.fx2-chip.c3 { left: 34%; bottom: .6em; translate: calc(var(--px) * 52px) calc(var(--py) * 30px); }
+.hw[data-step="5"] .fx2-chip { opacity: 1; transform: none; }
+.hw[data-step="5"] .fx2-chip.c1 { transition-delay: .9s; } .hw[data-step="5"] .fx2-chip.c2 { transition-delay: 1.15s; } .hw[data-step="5"] .fx2-chip.c3 { transition-delay: 1.4s; }
+.hw.is-out .fx2-chip { opacity: 0; transition-delay: 0s; }
+
+/* --- 3 · Colpo di scena: il sito si costruisce sotto un raggio di luce --- */
+.fx2-scan { position: absolute; left: -2%; right: -2%; top: 0; height: 9em; z-index: 6; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(180deg, transparent, rgba(91,155,255,.10) 40%, rgba(91,155,255,.32) 80%, rgba(200,222,255,.85) 97%, #fff 100%);
+  box-shadow: 0 2px 0 #fff, 0 4px 18px 4px rgba(156,195,255,1), 0 10px 60px 14px rgba(91,155,255,.85); }
+.fx2-scan::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2.2em; height: 2.2em;
+  background: repeating-linear-gradient(90deg, rgba(156,195,255,.35) 0 1px, transparent 1px 2.2em); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+.fx2-scan.on { animation: fx2-scan 1.7s cubic-bezier(.4,.05,.35,1) forwards; }
+@keyframes fx2-scan { 0% { opacity: 1; transform: translateY(-100%); } 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--h, 400px)); } }
+/* i pezzi della pagina si accendono in ordine, dall'alto verso il basso, insieme al raggio */
+html.fx2 .hw[data-step="3"] .hw-logo, html.fx2 .hw[data-step="3"] .hw-nav > i { transition-delay: .4s; }
+html.fx2 .hw[data-step="3"] .hw-photo, html.fx2 .hw[data-step="3"] .hw-photo i { transition-delay: .6s; }
+html.fx2 .hw[data-step="3"] .hw-copy strong { transition-delay: .75s; }
+html.fx2 .hw[data-step="3"] .hw-copy p { transition-delay: .9s; }
+html.fx2 .hw[data-step="3"] .hw-btn { transition-delay: 1.05s; }
+html.fx2 .hw[data-step="3"] .hw-cards i, html.fx2 .hw[data-step="3"] .hw-cards b { transition-delay: 1.35s; }
+.fx2-glitch { animation: fx2-glitch .5s steps(2) 1; }
+@keyframes fx2-glitch { 0% { filter: hue-rotate(0) brightness(1.6); } 50% { filter: hue-rotate(40deg) brightness(1.2) saturate(1.6); } 100% { filter: none; } }
+
+/* il telefono si stacca dalla scena e atterra ruotando */
+html.fx2 .hw.is-lead .hw-phone { animation: fx2-phone 1.3s cubic-bezier(.2,.9,.25,1.15) both; }
+@keyframes fx2-phone {
+  0% { opacity: 0; transform: translate3d(-60%, 30%, 0) rotateY(-80deg) rotateZ(-14deg) scale(.5); filter: brightness(2.2) blur(4px); }
+  55% { opacity: 1; filter: brightness(1.3) blur(0); }
+  100% { opacity: 1; transform: none; filter: none; } }
+html.fx2 .hw.is-lead .hw-win { filter: brightness(.7) saturate(.8); }
+
+/* onda d'urto che attraversa tutta la hero */
+.fx2-wave { position: absolute; z-index: 8; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
+  border: 2px solid rgba(156,195,255,.95); box-shadow: 0 0 30px rgba(91,155,255,.9), inset 0 0 30px rgba(91,155,255,.6); animation: fx2-wave 1.3s cubic-bezier(.1,.6,.3,1) forwards; }
+.fx2-wave.w2 { animation-delay: .18s; border-color: rgba(34,195,142,.8); opacity: 0; }
+@keyframes fx2-wave { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(60); } }
+.fx2-flash { position: absolute; inset: -20%; z-index: 9; pointer-events: none; background: radial-gradient(40% 40% at var(--fx, 70%) var(--fy, 80%), rgba(200,220,255,.55), transparent 70%); animation: fx2-flash .8s ease-out forwards; }
+@keyframes fx2-flash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (max-width: 960px) {
+  .fx2-chip { font-size: .85em; }
+  .fx2-chip.c1 { left: 1%; top: 30%; } .fx2-chip.c2 { left: 3%; top: 64%; } .fx2-chip.c3 { left: 30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.fx2 .hw-phone, html.fx2 .hw.is-lead .hw-phone { animation: none; }
+  .fx2-scan, .fx2-wave, .fx2-flash { display: none; }
+}
