@@ -171,8 +171,8 @@
     requestAnimationFrame(frame);
   }
   function start() { if (started) return; started = true; requestAnimationFrame(frame); }
-  // parte quando la hero è visibile (subito, di solito)
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { start(); ob.disconnect(); } }).observe(box);
+  // parte quando il foglio è visibile per buona parte (sul telefono, quando ci arrivi scorrendo)
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { start(); ob.disconnect(); } }, { threshold: .45 }).observe(box);
   else start();
 
   // profondità: le note galleggiano sopra il foglio e seguono il mouse
