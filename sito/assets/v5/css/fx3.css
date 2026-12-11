@@ -20,7 +20,7 @@ html.fx3 .lp-hero-shot::before, html.fx3 .lp-hero-shot::after { display: none; }
 .sk-arrow { stroke-width: 2.2; }
 
 /* scritte a mano */
-.sk-t { font-family: "Architects Daughter", "Comic Sans MS", cursive; fill: #23252E; letter-spacing: .02em; }
+.sk-t { font-family: "Architects Daughter", "Comic Sans MS", cursive; fill: #23252E; letter-spacing: .02em; white-space: pre; }
 .sk-t { opacity: 0; } .sk-t.on { opacity: 1; }
 .sk-t-big { font-weight: 400; letter-spacing: .01em; }
 .sk-t-s { fill: #4A4E5A; }
