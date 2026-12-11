@@ -1,0 +1,60 @@
+/* ===== Hero "fx3" (prova, ?fx=3): wireframe schizzato a matita con note di progetto ===== */
+html.fx3 .lp-hero-shot > :is(.hw, .hf, .hs) { display: none; }
+html.fx3 .lp-hero-shot { background: none; border: 0; box-shadow: none; }
+html.fx3 .lp-hero-shot::before, html.fx3 .lp-hero-shot::after { display: none; }
+
+.sk { --px: 0; --py: 0; position: relative; width: 100%; aspect-ratio: 1000 / 760; container-type: inline-size; }
+.sk svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  translate: calc(var(--px) * -6px) calc(var(--py) * -4px); transition: translate .2s; }
+.sk-sheet { transform: rotate(-1.2deg); transform-origin: 500px 380px; }
+.sk-rot { transform: rotate(-1.2deg); transform-origin: 500px 380px; }
+.sk-paper { fill: #F5F2EA; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+
+/* tratto di matita */
+.sk-ln { fill: none; stroke: #23252E; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sk-soft { stroke: #5A5E6B; stroke-width: 1.6; }
+.sk-hatch { stroke: #2456D6; stroke-width: 1.2; opacity: .35; }
+.sk-phone { stroke-width: 2.6; }
+.sk-ink { stroke: #2456D6; stroke-width: 2.6; }
+.sk-ring { stroke-width: 3; opacity: .9; }
+.sk-arrow { stroke-width: 2.2; }
+
+/* scritte a mano */
+.sk-t { font-family: "Architects Daughter", "Comic Sans MS", cursive; fill: #23252E; letter-spacing: .02em; }
+.sk-t { opacity: 0; } .sk-t.on { opacity: 1; }
+.sk-t-big { font-weight: 400; letter-spacing: .01em; }
+.sk-t-s { fill: #4A4E5A; }
+.sk-t-cta { fill: #1B3FA8; }
+.sk-t-label { fill: #6B6F7C; paint-order: stroke; stroke: #F5F2EA; stroke-width: 9px; stroke-linejoin: round; }
+
+/* evidenziatore: passando su una nota si accende il pezzo a cui punta */
+.sk-g { transition: filter .25s; }
+.sk-g.is-hl .sk-ln { stroke: #2456D6; }
+.sk-g.is-hl .sk-t { fill: #2456D6; }
+.sk-g.is-hl { filter: drop-shadow(0 0 6px rgba(36,86,214,.35)); }
+.sk-pencil { transition: opacity .5s; pointer-events: none; filter: drop-shadow(4px 8px 6px rgba(0,0,0,.35)); }
+
+/* note di progetto: foglietti appuntati con lo scotch */
+.sk-note { position: absolute; z-index: 3; width: 35%; display: grid; gap: .35em; padding: 1.05em 1.1em .95em; text-decoration: none; color: #1E2230;
+  font-size: clamp(11px, 2.05cqw, 16px); background: #FFFDF6; border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 18px 34px -14px rgba(0,0,0,.65), 0 4px 10px -4px rgba(0,0,0,.35);
+  opacity: 0; transform: translateY(14px) rotate(calc(var(--r) * 3)) scale(.85);
+  translate: calc(var(--px) * 18px * var(--d)) calc(var(--py) * 12px);
+  transition: opacity .45s, transform .7s cubic-bezier(.2,1.5,.35,1), box-shadow .25s, translate .2s; }
+.sk-note.on { opacity: 1; transform: rotate(var(--r)); }
+.sk-note::before { content: ""; position: absolute; left: 50%; top: -.7em; width: 4.4em; height: 1.4em; margin-left: -2.2em; transform: rotate(-3deg);
+  background: rgba(214,222,236,.72); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.sk-k { font: 500 .72em/1 var(--f-mono, "IBM Plex Mono", monospace); letter-spacing: .1em; text-transform: uppercase; color: #6B7080; }
+.sk-tx { font: 600 1.42em/1.12 "Caveat", "Segoe Print", cursive; color: #1E2230; }
+.sk-a { font: 600 .9em/1.2 var(--f-sans, Geist, sans-serif); color: #2456D6; }
+.sk-a span { display: inline-block; transition: transform .25s; }
+.sk-note:hover, .sk-note:focus-visible { box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 26px 44px -14px rgba(0,0,0,.75), 0 0 0 2px #2456D6; transform: rotate(0deg) scale(1.04); outline: none; }
+.sk-note:hover .sk-a span, .sk-note:focus-visible .sk-a span { transform: translateX(4px); }
+
+@media (max-width: 960px) {
+  .sk-note { width: 40%; font-size: clamp(9px, 2.3cqw, 13px); padding: .8em .85em .75em; }
+  .sk-tx { font-size: 1.3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-note { transition: none; }
+}
